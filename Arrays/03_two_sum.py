@@ -2,12 +2,22 @@ from typing import List
 
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        seen = {}
+        left = 0
+        right = len(nums) - 1
 
-        for i, num in enumerate(nums):
-            complement = target - num
+        while left < right:
+            total = nums[left] + nums[right]
 
-            if complement in seen:
-                return [seen[complement], i]
+            if total == target:
+                return [left, right]
 
-            seen[num] = i
+            elif total < target:
+                left += 1
+
+            else:
+                right -= 1
+
+        return []
+
+
+        
